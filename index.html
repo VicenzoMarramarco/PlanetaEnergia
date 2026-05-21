@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planeta & Energia</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Planeta & Energia</h1>
+      <p class="subtitle">Cálculo físico (Einstein): <strong>E = mc²</strong></p>
+    </header>
+
+    <section class="panel" aria-label="Calculadora">
+      <form id="calcForm" class="form">
+        <div class="field">
+          <label for="mass">Peso (massa)</label>
+          <div class="fieldRow">
+            <input id="mass" name="mass" type="number" inputmode="decimal" min="0" step="any" placeholder="Ex.: 70" required />
+            <select id="unit" name="unit" aria-label="Unidade">
+              <option value="kg" selected>kg</option>
+              <option value="g">g</option>
+              <option value="t">toneladas</option>
+            </select>
+          </div>
+          <p class="hint">Use massa em kg/g/toneladas.</p>
+        </div>
+
+        <div class="field">
+          <label for="brAvgGw">Consumo médio do Brasil (GW)</label>
+          <input id="brAvgGw" name="brAvgGw" type="number" inputmode="decimal" min="0" step="any" value="70" required />
+          <p class="hint">Isso é uma estimativa (muda ao longo do tempo). Ajuste se quiser.</p>
+        </div>
+
+        <button class="primary" type="submit">Calcular</button>
+      </form>
+
+      <div id="results" class="results" hidden>
+        <h2>Resultados</h2>
+        <dl class="grid">
+          <div>
+            <dt>Massa (kg)</dt>
+            <dd id="outMassKg">—</dd>
+          </div>
+          <div>
+            <dt>Energia (J)</dt>
+            <dd id="outJ">—</dd>
+          </div>
+          <div>
+            <dt>Energia (kWh)</dt>
+            <dd id="outKwh">—</dd>
+          </div>
+          <div>
+            <dt>Consumo médio considerado</dt>
+            <dd id="outBrAvg">—</dd>
+          </div>
+          <div>
+            <dt>Tempo alimentando o Brasil</dt>
+            <dd id="outTime">—</dd>
+          </div>
+        </dl>
+        <p class="note" id="outNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('calcForm');
+    const massInput = document.getElementById('mass');
+    const unitSelect = document.getElementById('unit');
+    const brAvgGwInput = document.getElementById('brAvgGw');
+
+    const results = document.getElementById('results');
+    const outMassKg = document.getElementById('outMassKg');
+    const outJ = document.getElementById('outJ');
+    const outKwh = document.getElementById('outKwh');
+    const outBrAvg = document.getElementById('outBrAvg');
+    const outTime = document.getElementById('outTime');
+    const outNote = document.getElementById('outNote');
+
+    const C = 299_792_458; // m/s
+    const J_PER_KWH = 3_600_000;
+
+    function toKg(value, unit) {
+      if (!Number.isFinite(value)) return NaN;
+      if (unit === 'kg') return value;
+      if (unit === 'g') return value / 1000;
+      if (unit === 't') return value * 1000;
+      return NaN;
+    }
+
+    function formatSci(n) {
+      if (!Number.isFinite(n)) return '—';
+      if (n === 0) return '0';
+
+      const abs = Math.abs(n);
+      if (abs >= 1e6 || abs < 1e-3) {
+        // 3 algarismos significativos
+        const exp = Math.floor(Math.log10(abs));
+        const mant = n / Math.pow(10, exp);
+        return `${mant.toFixed(3)} × 10^${exp}`;
+      }
+
+      return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 6 }).format(n);
+    }
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return '—';
+      if (seconds <= 0) return '0 s';
+
+      const minutes = seconds / 60;
+      const hours = minutes / 60;
+      const days = hours / 24;
+      const years = days / 365.25;
+
+      if (years >= 1) return `${formatSci(years)} anos (aprox.)`;
+      if (days >= 1) return `${formatSci(days)} dias (aprox.)`;
+      if (hours >= 1) return `${formatSci(hours)} horas (aprox.)`;
+      if (minutes >= 1) return `${formatSci(minutes)} minutos (aprox.)`;
+      return `${formatSci(seconds)} s`;
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const mass = Number(massInput.value);
+      const unit = unitSelect.value;
+      const brAvgGw = Number(brAvgGwInput.value);
+
+      const massKg = toKg(mass, unit);
+      const brAvgW = brAvgGw * 1e9;
+
+      if (!(massKg > 0)) {
+        results.hidden = false;
+        outTime.textContent = '—';
+        outNote.textContent = 'Digite uma massa maior que zero.';
+        return;
+      }
+
+      const energyJ = massKg * C * C;
+      const energyKwh = energyJ / J_PER_KWH;
+      const timeSeconds = brAvgW > 0 ? (energyJ / brAvgW) : Infinity;
+
+      results.hidden = false;
+      outMassKg.textContent = formatSci(massKg);
+      outJ.textContent = formatSci(energyJ);
+      outKwh.textContent = formatSci(energyKwh);
+      outBrAvg.textContent = `${formatSci(brAvgGw)} GW (média)`;
+      outTime.textContent = (brAvgW > 0)
+        ? formatTime(timeSeconds)
+        : 'Infinito (consumo médio = 0)';
+
+      outNote.textContent =
+        'Observação: este é um cálculo teórico de conversão total de massa em energia (não é um processo prático do dia a dia). O tempo depende do consumo médio escolhido.';
+    });
+  </script>
+</body>
+</html>

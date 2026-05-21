@@ -1,0 +1,163 @@
+/* Estilos simples e neutros */
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  background-color: #000000;
+  background-image: url("PNG/planetaterra.png");
+  background-size: cover;
+  background-position: 45% 55%;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.container {
+  width: min(720px, 92vw);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 34px 16px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.header {
+  display: grid;
+  gap: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.subtitle {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.panel {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  text-align: left;
+  display: grid;
+  gap: 6px;
+}
+
+label {
+  font-weight: 600;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  outline: none;
+}
+
+select {
+  width: auto;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+button {
+  appearance: none;
+  border: 1px solid #ccc;
+  background: #f7f7f7;
+  color: #111;
+  padding: 10px 14px;
+  border-radius: 998px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #efefef;
+}
+
+.status {
+  min-height: 1.5em;
+  color: #e6e6e6;
+  margin: 0;
+}
+
+.results {
+  text-align: left;
+  display: grid;
+  gap: 10px;
+}
+
+.results h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+dl {
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+dt {
+  opacity: 0.85;
+}
+
+dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.note {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.85;
+}
